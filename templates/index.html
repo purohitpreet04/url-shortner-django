@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1 style="text-align: center; color: var(--primary-color);">Shorten Your Link</h1>
+    <p style="text-align: center; color: #6c757d;">Paste your long URL below to shorten it using {{ tenant.name }}</p>
+    
+    <form method="post" style="margin-top: 2rem;">
+        {% csrf_token %}
+        <div style="display: flex; gap: 10px; margin-bottom: 1rem;">
+            <input type="url" name="original_url" placeholder="https://example.com/very-long-url..." required
+                style="flex: 1; padding: 0.5rem; border: 1px solid #ced4da; border-radius: 0.25rem; font-size: 1rem;">
+            <button type="submit" class="btn btn-primary">Shorten</button>
+        </div>
+    </form>
+
+    {% if short_url %}
+    <div style="background-color: #d4edda; color: #155724; padding: 1rem; border-radius: 0.25rem; margin-top: 2rem; border: 1px solid #c3e6cb;">
+        <strong>Success!</strong> Your short URL is ready:
+        <br>
+        <a href="{{ short_url }}" target="_blank" style="font-size: 1.25rem; font-weight: bold;">{{ short_url }}</a>
+        <br>
+        <small class="text-muted">Redirects to: {{ original_url }}</small>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div style="background-color: #f8d7da; color: #721c24; padding: 1rem; border-radius: 0.25rem; margin-top: 1rem; border: 1px solid #f5c6cb;">
+        {{ error }}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
